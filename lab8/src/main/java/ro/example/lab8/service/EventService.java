@@ -21,8 +21,8 @@ public class EventService {
     }
 
     public List<Event> getAllEvents() {
-        // TODO Ex 2.1: Retrieve all events using JpaRepository.
-        return java.util.List.of();
+        // DONE Ex 2.1: Retrieve all events using JpaRepository.
+        return eventRepository.findAll();
     }
 
     public List<String> getCategories() {
@@ -44,9 +44,9 @@ public class EventService {
         if (event.getStatus() == null) {
             event.setStatus(EventStatus.PLANNED);
         }
-        // TODO Ex 2.3: Persist the event using JpaRepository.
+        // DONE Ex 2.3: Persist the event using JpaRepository.
         // Return the saved entity with its generated ID.
-        throw new UnsupportedOperationException("TODO Ex 2.3");
+        return eventRepository.save(event);
     }
 
     public Map<String, Integer> getSummary() {
@@ -57,9 +57,10 @@ public class EventService {
     }
 
     public Event getEventById(Long id) {
-        // TODO Ex 2.2: Find an event by ID using JpaRepository.
+        // DONE Ex 2.2: Find an event by ID using JpaRepository.
         // Throw EventNotFoundException if the event does not exist.
-        throw new UnsupportedOperationException("TODO Ex 2.2");
+        return eventRepository.findById(id)
+                .orElseThrow(() -> new EventNotFoundException(id));
     }
 
     public List<Event> getEventsByCategory(String category) {
@@ -93,7 +94,8 @@ public class EventService {
             return false;
         }
 
-        // TODO Ex 2.4: Delete the event using JpaRepository.
-        throw new UnsupportedOperationException("TODO Ex 2.4");
+        // DONE Ex 2.4: Delete the event using JpaRepository.
+        eventRepository.deleteById(id);
+        return true;
     }
 }

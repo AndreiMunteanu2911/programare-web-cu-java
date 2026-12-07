@@ -46,11 +46,12 @@ public class OneToOneDemoRunner implements CommandLineRunner {
                     event
             );
 
-            // TODO Ex 4.3: Persist the EventDetails entity
+            // DONE Ex 4.3: Persist the EventDetails entity
             // using EventDetailsJpaRepository.
             //
             // Assign the saved entity back to "details"
             // so that it contains the generated ID.
+            details = detailsRepository.save(details);
 
             System.out.println("Event details created.");
         }

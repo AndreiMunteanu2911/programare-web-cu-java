@@ -41,19 +41,23 @@ public class ManyToManyDemoRunner implements CommandLineRunner {
                     new Participant("Bob Smith", "bob@example.com")
             );
 
-            // TODO Ex 5.2 (BONUS): Associate both participants
+            // DONE Ex 5.2 (BONUS): Associate both participants
             // with the event.
             //
             // Update BOTH sides of the relationship:
             // 1. Add Alice and Bob to the event's participants.
             // 2. Add the event to each participant's events.
+            event.getParticipants().add(alice);
+            event.getParticipants().add(bob);
+            alice.getEvents().add(event);
+            bob.getEvents().add(event);
 
-
-            // TODO Ex 5.3 (BONUS): Save the updated event
+            // DONE Ex 5.3 (BONUS): Save the updated event
             // using EventJpaRepository.
             //
             // Use saveAndFlush() to synchronize changes
             // with the database immediately.
+            eventRepository.saveAndFlush(event);
 
 
             System.out.println("Participants associated with event.");

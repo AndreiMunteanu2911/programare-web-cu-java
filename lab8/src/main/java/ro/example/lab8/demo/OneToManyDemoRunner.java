@@ -38,14 +38,16 @@ public class OneToManyDemoRunner implements CommandLineRunner {
                     new Organizer("Java Community")
             );
 
-            // TODO Ex 3.2: Associate the event with the organizer.
+            // DONE Ex 3.2: Associate the event with the organizer.
             // Update BOTH sides of the relationship:
             // 1. Set the organizer on the event.
             // 2. Add the event to the organizer's events collection.
+            event.setOrganizer(organizer);
+            organizer.getEvents().add(event);
 
-
-            // TODO Ex 3.3: Save the updated event
+            // DONE Ex 3.3: Save the updated event
             // using EventJpaRepository.
+            eventRepository.save(event);
 
         }
 

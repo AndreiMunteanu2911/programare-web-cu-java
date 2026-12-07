@@ -18,7 +18,7 @@ public class Organizer {
     @Column(name = "name", nullable = false, length = 100)
     private String name;
 
-    // TODO Ex 3.1: Configure a One-to-Many relationship
+    // DONE Ex 3.1: Configure a One-to-Many relationship
     // between Organizer and Event.
     //
     // One organizer can organize multiple events.
@@ -27,7 +27,7 @@ public class Organizer {
     //
     // Replace @Transient with the appropriate JPA
     // relationship annotation and mappedBy attribute.
-    @Transient
+    @OneToMany(mappedBy = "organizer")
     @JsonIgnore
     private List<Event> events = new ArrayList<>();
 

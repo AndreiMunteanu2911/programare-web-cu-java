@@ -21,7 +21,7 @@ public class Participant {
     @Column(nullable = false, length = 150)
     private String email;
 
-    // TODO Ex 5.1 (BONUS): Configure a Many-to-Many relationship
+    // DONE Ex 5.1 (BONUS): Configure a Many-to-Many relationship
     // between Participant and Event.
     //
     // A participant can attend multiple events.
@@ -32,7 +32,7 @@ public class Participant {
     //
     // Replace @Transient with the appropriate JPA
     // annotation and mappedBy attribute.
-    @Transient
+    @ManyToMany(mappedBy = "participants")
     @JsonIgnore
     private Set<Event> events = new HashSet<>();
 

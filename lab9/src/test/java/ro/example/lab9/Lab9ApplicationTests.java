@@ -1,4 +1,4 @@
-package ro.example.lab8;
+package ro.example.lab9;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;

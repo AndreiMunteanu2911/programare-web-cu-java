@@ -21,7 +21,7 @@ public class RequiresNewEventService {
 
     // Bonus: Transaction Propagation
 
-    // TODO 5.1: Change the transaction propagation to REQUIRES_NEW.
+    // DONE 5.1: Change the transaction propagation to REQUIRES_NEW.
     // The inner transaction should commit independently,
     // even if the outer transaction rolls back.
     //

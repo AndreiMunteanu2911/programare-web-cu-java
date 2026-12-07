@@ -61,15 +61,15 @@ public class EventService {
     }
 
     public List<Event> getEventsByCategory(String category) {
-        // TODO 1.1: Call the derived query method from the repository.
-        return List.of();
+        // DONE 1.1: Call the derived query method from the repository.
+        return eventRepository.findByCategoryIgnoreCase(category);
     }
 
     public List<Event> getEventsByCategoryAndStatus(
             String category,
             EventStatus status) {
-        // TODO 1.2: Call the derived query method from the repository.
-        return List.of();
+        // DONE 1.2: Call the derived query method from the repository.
+        return eventRepository.findByCategoryIgnoreCaseAndStatus(category, status);
     }
 
     public Event updateEvent(Long id, Event updatedEvent) {
@@ -108,9 +108,10 @@ public class EventService {
     }
 
 
-    // TODO 3.2: Add @Transactional to ensure the update
+    // DONE 3.2: Add @Transactional to ensure the update
     // executes inside a transaction.
 
+    @Transactional
     public boolean activateEvent(Long id) {
         int updatedRows = eventRepository.updateEventStatus(
                 id,

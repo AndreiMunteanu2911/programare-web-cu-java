@@ -25,7 +25,7 @@ public class EventTransactionService {
 
     // Exercise 4: Transactions and Rollback
 
-    // TODO 4.1: Add @Transactional to ensure that creating
+    // DONE 4.1: Add @Transactional to ensure that creating
     // an Event and its EventDetails is atomic.
     //
     // Test the difference between:
@@ -35,6 +35,7 @@ public class EventTransactionService {
     // Without @Transactional, the two save operations
     // may commit independently.
 
+    @Transactional
     public Long createEventWithDetails(boolean simulateFailure) {
 
         Event event = new Event();

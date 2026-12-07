@@ -15,30 +15,40 @@ public interface EventJpaRepository extends JpaRepository<Event, Long> {
 
     // Exercise 1: Derived Query Methods
 
-    // TODO 1.1: Declare a derived query method to find events
+    // DONE 1.1: Declare a derived query method to find events
     // by category, ignoring case.
+    List<Event> findByCategoryIgnoreCase(String category);
 
-    // TODO 1.2: Declare a derived query method to find events
+    // DONE 1.2: Declare a derived query method to find events
     // by category (ignoring case) AND status.
+    List<Event> findByCategoryIgnoreCaseAndStatus(String category, EventStatus status);
 
     // Exercise 2.1: JPQL - Search events by name
 
-    // TODO 2.1: Write a complete JPQL query using @Query.
+    // DONE 2.1: Write a complete JPQL query using @Query.
     // Find events whose names contain the given keyword,
     // ignoring case.
     // Hint: LOWER(), LIKE, CONCAT().
 
+    @Query("""
+            SELECT e FROM Event e
+            WHERE LOWER(e.name) LIKE LOWER(CONCAT('%', :keyword, '%'))
+            """)
     List<Event> searchByName(@Param("keyword") String keyword);
 
 
     // Exercise 2.2: Native SQL - Count events by category
 
-    // TODO 2.2: Write a native SQL query using @Query.
+    // DONE 2.2: Write a native SQL query using @Query.
     // Count the events belonging to the given category,
     // ignoring uppercase/lowercase differences.
     //
     // Hint: COUNT(*), LOWER(), nativeQuery = true.
 
+    @Query(value = """
+            SELECT COUNT(*) FROM events
+            WHERE LOWER(category) = LOWER(:category)
+            """, nativeQuery = true)
     long countEventsByCategory(
             @Param("category") String category
     );
@@ -46,10 +56,11 @@ public interface EventJpaRepository extends JpaRepository<Event, Long> {
 
     // Exercise 3: @Modifying - Update event status
 
-    // TODO 3.1: Add the annotation required to execute
+    // DONE 3.1: Add the annotation required to execute
     // a JPQL UPDATE query.
     // Hint: Use @Modifying(clearAutomatically = true).
 
+    @Modifying(clearAutomatically = true)
     @Query("""
             UPDATE Event e
             SET e.status = :newStatus

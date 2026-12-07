@@ -17,18 +17,18 @@ public class EventDetails {
     @Column(length = 500)
     private String description;
 
-    // TODO Ex 4.1: Configure a One-to-One relationship
+    // DONE Ex 4.1: Configure a One-to-One relationship
     // between EventDetails and Event.
     //
     // Each EventDetails record belongs to exactly one Event.
     // Replace @ManyToOne with the correct JPA annotation.
-    @ManyToOne
+    @OneToOne(optional = false)
 
-    // TODO Ex 4.2: Configure the foreign key column "event_id"
+    // DONE Ex 4.2: Configure the foreign key column "event_id"
     // so that it is NOT NULL and UNIQUE.
     // The UNIQUE constraint ensures that an event
     // cannot have multiple EventDetails records.
-    @JoinColumn(name = "event_id", nullable = false)
+    @JoinColumn(name = "event_id", nullable = false, unique = true)
     private Event event;
 
     public EventDetails() {

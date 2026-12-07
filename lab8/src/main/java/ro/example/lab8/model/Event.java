@@ -14,8 +14,9 @@ import java.util.Set;
 public class Event {
 
     @Id
-    // TODO Ex 1.1: Configure automatic ID generation
+    // DONE Ex 1.1: Configure automatic ID generation
     // using the IDENTITY strategy.
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     @NotBlank(message = "Name must not be blank")
@@ -24,16 +25,19 @@ public class Event {
             max = 50,
             message = "Name must contain between 3 and 50 characters"
     )
-    // TODO Ex 1.2: Map this field to the "name" column.
+    // DONE Ex 1.2: Map this field to the "name" column.
     // The column must be NOT NULL and have length 50.
+    @Column(name = "name", nullable = false, length = 50)
     private String name;
 
     @NotBlank(message = "Category must not be blank")
-    // TODO Ex 1.3: Map this field to the "category" column.
+    // DONE Ex 1.3: Map this field to the "category" column.
     // The column must be NOT NULL and have length 100.
+    @Column(name = "category", nullable = false, length = 100)
     private String category;
 
-    // TODO Ex 1.4: Store the enum as a STRING, not as an ordinal.
+    // DONE Ex 1.4: Store the enum as a STRING, not as an ordinal.
+    @Enumerated(EnumType.STRING)
     @Column(name = "status", nullable = false, length = 20)
     private EventStatus status = EventStatus.PLANNED;
 

@@ -39,7 +39,6 @@ class EventIntegrationTest {
     @Autowired
     private EventJpaRepository eventRepository;
 
-
     @Test
     void getEventById_whenPersisted_returnsEvent() throws Exception {
         // ARRANGE
@@ -48,24 +47,24 @@ class EventIntegrationTest {
         event.setCategory("Technology");
         event.setStatus(EventStatus.PLANNED);
 
-        // TODO 4.1: Save the event in H2 using
+        // DONE 4.1: Save the event in H2 using
         // eventRepository.saveAndFlush(...).
         // Store the returned entity to access its generated ID.
-
+        Event savedEvent = eventRepository.saveAndFlush(event);
 
         // ACT + ASSERT
-        // TODO 4.2: Use MockMvc to perform
+        // DONE 4.2: Use MockMvc to perform
         // GET /api/events/{id} with the saved event ID.
         //
         // Verify:
         // - HTTP status is 200 OK.
         // - The returned JSON contains the saved event ID.
         // - The event name is "Integration Workshop".
-
-
-        fail("TODO: Complete the GET integration test");
+        mockMvc.perform(get("/api/events/{id}", savedEvent.getId()))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.id").value(savedEvent.getId()))
+                .andExpect(jsonPath("$.name").value("Integration Workshop"));
     }
-
 
     @Test
     void createEvent_whenValid_persistsEvent() throws Exception {
@@ -78,16 +77,19 @@ class EventIntegrationTest {
                 }
                 """;
 
-        // TODO 4.3: Use MockMvc to perform
+        // DONE 4.3: Use MockMvc to perform
         // POST /api/events.
         //
         // Send the JSON request body with
         // content type application/json.
         //
         // Verify that the HTTP response is successful.
+        mockMvc.perform(post("/api/events")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json))
+                .andExpect(status().isCreated());
 
-
-        // TODO 4.4: Check the real repository
+        // DONE 4.4: Check the real repository
         // to verify that an event named
         // "New Integration Event" was persisted.
         //
@@ -97,8 +99,7 @@ class EventIntegrationTest {
         //                .anyMatch(...)
         //
         // Use assertTrue(...) to verify the result.
-
-
-        fail("TODO: Complete the POST integration test");
+        assertTrue(eventRepository.findAll().stream()
+                .anyMatch(event -> "New Integration Event".equals(event.getName())));
     }
 }

@@ -6,6 +6,7 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import ro.example.lab10.exception.EventNotFoundException;
 import ro.example.lab10.model.Event;
 import ro.example.lab10.repository.EventJpaRepository;
 
@@ -17,13 +18,14 @@ import static org.mockito.Mockito.*;
 @ExtendWith(MockitoExtension.class)
 class EventServiceTest {
 
-    // TODO 1.1: Use @Mock to create a mock EventJpaRepository.
+    // DONE 1.1: Use @Mock to create a mock EventJpaRepository.
+    @Mock
     private EventJpaRepository eventRepository;
 
-    // TODO 1.2: Use @InjectMocks to inject the mocked
+    // DONE 1.2: Use @InjectMocks to inject the mocked
     // repository into EventService.
+    @InjectMocks
     private EventService eventService;
-
 
     // =========================================================
     // EXERCISE 1 - UNIT TESTING WITH JUNIT 5 AND MOCKITO
@@ -36,46 +38,42 @@ class EventServiceTest {
         event.setId(5L);
         event.setName("Spring Workshop");
 
-        // TODO 1.3: Configure findById(5L) to return
+        // DONE 1.3: Configure findById(5L) to return
         // Optional.of(event).
         // Hint: when(...).thenReturn(...)
-
+        when(eventRepository.findById(5L)).thenReturn(Optional.of(event));
 
         // ACT
-        // TODO 1.4: Call eventService.getEventById(5L)
+        // DONE 1.4: Call eventService.getEventById(5L)
         // and store the result.
-
+        Event result = eventService.getEventById(5L);
 
         // ASSERT
-        // TODO 1.5: Verify that the returned event
+        // DONE 1.5: Verify that the returned event
         // has ID 5 and name "Spring Workshop".
         // Hint: assertEquals(...)
+        assertEquals(5L, result.getId());
+        assertEquals("Spring Workshop", result.getName());
 
-
-        // TODO 1.6: Verify that findById(5L)
+        // DONE 1.6: Verify that findById(5L)
         // was called on the repository.
-
-
-        fail("TODO: Complete the successful lookup test");
+        verify(eventRepository).findById(5L);
     }
 
     @Test
     void getEventById_whenEventDoesNotExist_throwsException() {
         // ARRANGE
-        // TODO 1.7: Configure findById(99L)
+        // DONE 1.7: Configure findById(99L)
         // to return Optional.empty().
-
+        when(eventRepository.findById(99L)).thenReturn(Optional.empty());
 
         // ACT + ASSERT
-        // TODO 1.8: Verify that calling
+        // DONE 1.8: Verify that calling
         // eventService.getEventById(99L)
         // throws EventNotFoundException.
         // Hint: assertThrows(...)
-
-
-        fail("TODO: Complete the exception test");
+        assertThrows(EventNotFoundException.class, () -> eventService.getEventById(99L));
     }
-
 
     // =========================================================
     // EXERCISE 2 - MOCKING AND INTERACTION VERIFICATION
@@ -88,26 +86,25 @@ class EventServiceTest {
         event.setName("Java Conference");
         event.setCategory("Technology");
 
-        // TODO 2.1: Configure repository.save(event)
+        // DONE 2.1: Configure repository.save(event)
         // to return the same event.
-
+        when(eventRepository.save(event)).thenReturn(event);
 
         // ACT
-        // TODO 2.2: Call eventService.addEvent(event)
+        // DONE 2.2: Call eventService.addEvent(event)
         // and store the returned event.
-
+        Event result = eventService.addEvent(event);
 
         // ASSERT
-        // TODO 2.3: Verify that the result is not null
+        // DONE 2.3: Verify that the result is not null
         // and has the expected name.
+        assertNotNull(result);
+        assertEquals("Java Conference", result.getName());
 
-
-        // TODO 2.4: Verify that save(event)
+        // DONE 2.4: Verify that save(event)
         // was called exactly once.
         // Hint: verify(..., times(1))
-
-
-        fail("TODO: Complete the add event test");
+        verify(eventRepository, times(1)).save(event);
     }
 
     @Test
@@ -115,24 +112,22 @@ class EventServiceTest {
         // ARRANGE
         Long eventId = 5L;
 
-        // TODO 2.5: Configure existsById(eventId)
+        // DONE 2.5: Configure existsById(eventId)
         // to return true.
-
+        when(eventRepository.existsById(eventId)).thenReturn(true);
 
         // ACT
-        // TODO 2.6: Call eventService.deleteEvent(eventId)
+        // DONE 2.6: Call eventService.deleteEvent(eventId)
         // and store the boolean result.
-
+        boolean deleted = eventService.deleteEvent(eventId);
 
         // ASSERT
-        // TODO 2.7: Verify that the result is true.
+        // DONE 2.7: Verify that the result is true.
+        assertTrue(deleted);
 
-
-        // TODO 2.8: Verify that deleteById(eventId)
+        // DONE 2.8: Verify that deleteById(eventId)
         // was called exactly once.
-
-
-        fail("TODO: Complete the existing event deletion test");
+        verify(eventRepository, times(1)).deleteById(eventId);
     }
 
     @Test
@@ -140,24 +135,22 @@ class EventServiceTest {
         // ARRANGE
         Long eventId = 99L;
 
-        // TODO 2.9: Configure existsById(eventId)
+        // DONE 2.9: Configure existsById(eventId)
         // to return false.
-
+        when(eventRepository.existsById(eventId)).thenReturn(false);
 
         // ACT
-        // TODO 2.10: Call eventService.deleteEvent(eventId)
+        // DONE 2.10: Call eventService.deleteEvent(eventId)
         // and store the boolean result.
-
+        boolean deleted = eventService.deleteEvent(eventId);
 
         // ASSERT
-        // TODO 2.11: Verify that the result is false.
+        // DONE 2.11: Verify that the result is false.
+        assertFalse(deleted);
 
-
-        // TODO 2.12: Verify that deleteById(eventId)
+        // DONE 2.12: Verify that deleteById(eventId)
         // was NEVER called.
         // Hint: verify(..., never())
-
-
-        fail("TODO: Complete the nonexistent event deletion test");
+        verify(eventRepository, never()).deleteById(eventId);
     }
 }
